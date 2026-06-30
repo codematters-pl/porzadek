@@ -15,8 +15,7 @@
     "db:migrate": "pnpm --filter @porzadek/database migrate:dev",
     "db:migrate:deploy": "pnpm --filter @porzadek/database migrate:deploy",
     "db:studio": "pnpm --filter @porzadek/database studio",
-    "docker:up": "docker compose -f docker/docker-compose.yml up -d",
-    "docker:down": "docker compose -f docker/docker-compose.yml down"
+    "test": "turbo run test"
   },
   "devDependencies": {
     "prettier": "^3.7.4",
