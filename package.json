@@ -1,0 +1,26 @@
+{
+  "name": "porzadek",
+  "private": true,
+  "version": "1.0.0",
+  "packageManager": "pnpm@9.0.0",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "check-types": "turbo run check-types",
+    "format": "prettier --write \"**/*.{ts,tsx,md}\"",
+    "db:generate": "pnpm --filter @porzadek/database generate",
+    "db:migrate": "pnpm --filter @porzadek/database migrate:dev",
+    "db:migrate:deploy": "pnpm --filter @porzadek/database migrate:deploy",
+    "db:studio": "pnpm --filter @porzadek/database studio",
+    "docker:up": "docker compose -f docker/docker-compose.yml up -d",
+    "docker:down": "docker compose -f docker/docker-compose.yml down"
+  },
+  "devDependencies": {
+    "prettier": "^3.7.4",
+    "turbo": "^2.7.2",
+    "typescript": "5.9.2"
+  }
+}
