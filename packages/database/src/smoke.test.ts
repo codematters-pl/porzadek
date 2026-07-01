@@ -11,6 +11,7 @@ beforeAll(async () => {
   const url = container.getConnectionUri();
   // Apply the committed migrations to the ephemeral DB.
   execSync("pnpm prisma migrate deploy", {
+    cwd: new URL("..", import.meta.url).pathname,
     env: { ...process.env, DATABASE_URL: url },
     stdio: "inherit",
   });

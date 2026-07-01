@@ -24,12 +24,18 @@ importers:
         specifier: ^6.19.0
         version: 6.19.3(prisma@6.19.3(typescript@5.9.2))(typescript@5.9.2)
     devDependencies:
+      '@porzadek/eslint-config':
+        specifier: workspace:*
+        version: link:../eslint-config
       '@testcontainers/postgresql':
         specifier: ^10.13.0
         version: 10.28.0
       '@types/node':
         specifier: ^22.0.0
         version: 22.20.0
+      eslint:
+        specifier: ^9.39.1
+        version: 9.39.4(jiti@2.7.0)
       prisma:
         specifier: ^6.19.0
         version: 6.19.3(typescript@5.9.2)
@@ -73,6 +79,12 @@ importers:
         specifier: workspace:*
         version: link:../database
     devDependencies:
+      '@porzadek/eslint-config':
+        specifier: workspace:*
+        version: link:../eslint-config
+      eslint:
+        specifier: ^9.39.1
+        version: 9.39.4(jiti@2.7.0)
       typescript:
         specifier: ^5.9.2
         version: 5.9.2
