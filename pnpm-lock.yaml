@@ -67,6 +67,16 @@ importers:
         specifier: ^8.50.0
         version: 8.62.1(eslint@9.39.4(jiti@2.7.0))(typescript@5.9.2)
 
+  packages/types:
+    dependencies:
+      '@porzadek/database':
+        specifier: workspace:*
+        version: link:../database
+    devDependencies:
+      typescript:
+        specifier: ^5.9.2
+        version: 5.9.2
+
   packages/typescript-config: {}
 
 packages:
