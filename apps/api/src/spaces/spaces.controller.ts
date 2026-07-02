@@ -1,9 +1,10 @@
-import { Body, Controller, Delete, Get, Param, Patch, Post } from "@nestjs/common";
+import { Body, Controller, Delete, Get, Param, Patch, Post, UseGuards } from "@nestjs/common";
 import { ApiBearerAuth, ApiOperation, ApiTags } from "@nestjs/swagger";
 import { AuthUser } from "../identity/decorators";
-import type { AuthUser as AuthUserType } from "../identity/decorators";
 import { SpacesService } from "./spaces.service";
 import { CreateSpaceDto, UpdateSpaceDto } from "./dto";
+import { SpaceGuard } from "./guards/space.guard";
+import { SpaceRoles } from "./decorators";
 
 @ApiTags("spaces")
 @ApiBearerAuth()
@@ -30,12 +31,16 @@ export class SpacesController {
   }
 
   @Patch(":spaceId")
+  @UseGuards(SpaceGuard)
+  @SpaceRoles("owner", "editor")
   @ApiOperation({ summary: "Rename a space" })
   update(@Param("spaceId") spaceId: string, @Body() dto: UpdateSpaceDto) {
     return this.spaces.update(spaceId, dto);
   }
 
   @Delete(":spaceId")
+  @UseGuards(SpaceGuard)
+  @SpaceRoles("owner")
   @ApiOperation({ summary: "Soft-delete a space (owner only)" })
   remove(@AuthUser("id") userId: string, @Param("spaceId") spaceId: string) {
     return this.spaces.softDelete(spaceId, userId);
