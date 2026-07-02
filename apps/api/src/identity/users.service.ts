@@ -20,4 +20,9 @@ export class UsersService {
       }));
     return { id: user.id, authId: user.authId, email: user.email, name: user.name };
   }
+
+  async findByEmail(email: string): Promise<AuthUser | null> {
+    const user = await this.prisma.user.findUnique({ where: { email } });
+    return user ? { id: user.id, authId: user.authId, email: user.email, name: user.name } : null;
+  }
 }
