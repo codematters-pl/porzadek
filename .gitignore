@@ -8,3 +8,7 @@ dist/
 *.log
 .DS_Store
 coverage/
+*.tsbuildinfo
+vitest.config.js
+vitest.config.d.ts
+vitest.config.js.map

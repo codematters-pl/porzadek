@@ -12,7 +12,9 @@
   },
   "scripts": {
     "build": "prisma generate && tsc",
+    "check-types": "tsc --noEmit",
     "generate": "prisma generate",
+    "lint": "eslint src",
     "migrate:dev": "prisma migrate dev",
     "migrate:deploy": "prisma migrate deploy",
     "studio": "prisma studio",
@@ -22,8 +24,10 @@
     "@prisma/client": "^6.19.0"
   },
   "devDependencies": {
+    "@porzadek/eslint-config": "workspace:*",
     "@testcontainers/postgresql": "^10.13.0",
     "@types/node": "^22.0.0",
+    "eslint": "^9.39.1",
     "prisma": "^6.19.0",
     "typescript": "^5.9.2",
     "vitest": "^2.1.0"
