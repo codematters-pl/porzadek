@@ -41,12 +41,16 @@ export class InvitesService {
     if (!invite) throw new BadRequestException("Invalid or expired invite");
 
     return this.prisma.$transaction(async (tx) => {
+      const { count } = await tx.spaceInvite.updateMany({
+        where: { id: invite.id, acceptedAt: null },
+        data: { acceptedAt: new Date() },
+      });
+      if (count === 0) throw new BadRequestException("Invalid or expired invite");
       const membership = await tx.spaceMember.upsert({
         where: { spaceId_userId: { spaceId: invite.spaceId, userId } },
         create: { spaceId: invite.spaceId, userId, role: invite.role as Role },
         update: { role: invite.role as Role, deletedAt: null },
       });
-      await tx.spaceInvite.update({ where: { id: invite.id }, data: { acceptedAt: new Date() } });
       return membership;
     });
   }

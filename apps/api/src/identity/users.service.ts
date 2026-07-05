@@ -8,16 +8,11 @@ export class UsersService {
   constructor(private readonly prisma: PrismaService) {}
 
   async getOrCreateFromAuth(providerUser: ProviderAuthUser): Promise<AuthUser> {
-    const existing = await this.prisma.user.findUnique({ where: { authId: providerUser.authId } });
-    const user =
-      existing ??
-      (await this.prisma.user.create({
-        data: {
-          authId: providerUser.authId,
-          email: providerUser.email,
-          name: providerUser.name,
-        },
-      }));
+    const user = await this.prisma.user.upsert({
+      where: { authId: providerUser.authId },
+      create: { authId: providerUser.authId, email: providerUser.email, name: providerUser.name },
+      update: {},
+    });
     return { id: user.id, authId: user.authId, email: user.email, name: user.name };
   }
 

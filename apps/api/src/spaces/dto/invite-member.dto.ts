@@ -9,7 +9,7 @@ export class InviteMemberDto {
   @IsIn(INVITE_ROLES)
   role: Extract<Role, "editor" | "viewer">;
 
-  @ApiProperty({ required: false, example: "friend@example.com" })
+  @ApiProperty({ required: false, example: "friend@example.com", description: "Advisory only — records who the invite was intended for; the invite is accepted by whoever opens the link, not email-restricted." })
   @IsOptional()
   @IsEmail()
   email?: string;

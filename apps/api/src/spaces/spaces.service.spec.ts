@@ -1,3 +1,4 @@
+import { ForbiddenException } from "@nestjs/common";
 import type { PrismaService } from "../database/prisma.service";
 import { SpacesService } from "./spaces.service";
 
@@ -20,6 +21,14 @@ describe("SpacesService", () => {
     expect(tx.spaceMember.create).toHaveBeenCalledWith({
       data: { spaceId: "s1", userId: "u1", role: "owner" },
     });
+  });
+
+  it("throws ForbiddenException when softDelete is called by a non-owner", async () => {
+    const prisma = {
+      space: { findUnique: vi.fn().mockResolvedValue({ id: "s1", ownerId: "other", deletedAt: null }) },
+    } as unknown as PrismaService;
+    const service = new SpacesService(prisma);
+    await expect(service.softDelete("s1", "u1")).rejects.toBeInstanceOf(ForbiddenException);
   });
 
   it("lists only spaces where the user is a non-deleted member", async () => {

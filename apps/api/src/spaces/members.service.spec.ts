@@ -23,4 +23,12 @@ describe("MembersService", () => {
     const service = new MembersService(prisma);
     await expect(service.updateRole("s1", "m1", "editor")).rejects.toBeInstanceOf(ForbiddenException);
   });
+
+  it("refuses to remove the owner member", async () => {
+    const prisma = {
+      spaceMember: { findFirst: vi.fn().mockResolvedValue({ id: "m1", role: "owner" }) },
+    } as unknown as PrismaService;
+    const service = new MembersService(prisma);
+    await expect(service.remove("s1", "m1")).rejects.toBeInstanceOf(ForbiddenException);
+  });
 });

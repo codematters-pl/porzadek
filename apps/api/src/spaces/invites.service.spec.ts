@@ -45,10 +45,10 @@ describe("InvitesService", () => {
       acceptedAt: null,
     };
     const tx = {
+      spaceInvite: { updateMany: vi.fn().mockResolvedValue({ count: 1 }) },
       spaceMember: {
         upsert: vi.fn().mockResolvedValue({ id: "m1", role: "editor" }),
       },
-      spaceInvite: { update: vi.fn().mockResolvedValue({ ...invite, acceptedAt: new Date() }) },
     };
     const prisma = {
       spaceInvite: { findFirst: vi.fn().mockResolvedValue(invite) },

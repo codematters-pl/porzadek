@@ -8,6 +8,7 @@ import { AppModule } from "../src/app.module";
 
 let container: StartedPostgreSqlContainer;
 let app: INestApplication;
+const prevNodeEnv = process.env.NODE_ENV;
 
 beforeAll(async () => {
   container = await new PostgreSqlContainer("postgres:16-alpine").start();
@@ -42,6 +43,7 @@ beforeAll(async () => {
 afterAll(async () => {
   await app?.close();
   await container?.stop();
+  process.env.NODE_ENV = prevNodeEnv;
 });
 
 it("health is public", async () => {
@@ -84,4 +86,10 @@ it("owner creates a space, invites a guest, guest accepts and gains access", asy
     .expect(200);
   const roles = members.body.map((m: { role: string }) => m.role).sort();
   expect(roles).toEqual(["editor", "owner"]);
+
+  // Negative RBAC: editor (guest) must not be able to delete the space (owner-only).
+  await request(srv)
+    .delete(`/api/v1/spaces/${spaceId}`)
+    .set("X-Dev-User-Email", guestEmail)
+    .expect(403);
 });
