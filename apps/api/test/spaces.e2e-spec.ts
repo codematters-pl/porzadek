@@ -68,7 +68,7 @@ it("owner creates a space, invites a guest, guest accepts and gains access", asy
     .set("X-Dev-User-Email", ownerEmail)
     .send({ role: "editor" })
     .expect(201);
-  const token = invite.body.inviteUrl.split("token=")[1];
+  const token = new URL(invite.body.inviteUrl).searchParams.get("token");
 
   await request(srv)
     .post("/api/v1/invites/accept")

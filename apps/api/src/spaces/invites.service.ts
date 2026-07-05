@@ -26,7 +26,7 @@ export class InvitesService {
       },
     });
     const base = this.config.getOrThrow<string>("APP_PUBLIC_URL");
-    return { inviteUrl: `${base}/invite?token=${token}` };
+    return { inviteUrl: `${base}/invite?token=${encodeURIComponent(token)}` };
   }
 
   async accept(userId: string, plaintextToken: string) {

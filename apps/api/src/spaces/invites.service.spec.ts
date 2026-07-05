@@ -21,10 +21,10 @@ describe("InvitesService", () => {
     const service = new InvitesService(prisma, config);
     const { inviteUrl } = await service.create("s1", { role: "editor" });
 
-    const token = inviteUrl.split("token=")[1];
+    const token = new URL(inviteUrl).searchParams.get("token");
     expect(token).toBeTruthy();
     // The stored hash must equal the hash of the plaintext in the URL, and must not be the plaintext.
-    expect(created.tokenHash).toBe(hashUrlToken(token));
+    expect(created.tokenHash).toBe(hashUrlToken(token!));
     expect(created.tokenHash).not.toBe(token);
   });
 
