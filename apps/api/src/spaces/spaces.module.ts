@@ -10,6 +10,6 @@ import { InvitesController } from "./invites.controller";
 @Module({
   controllers: [SpacesController, MembersController, InvitesController],
   providers: [SpacesService, MembersService, SpaceGuard, InvitesService],
-  exports: [SpacesService],
+  exports: [SpacesService, SpaceGuard],
 })
 export class SpacesModule {}

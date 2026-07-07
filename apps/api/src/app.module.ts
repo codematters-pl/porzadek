@@ -4,6 +4,7 @@ import { DatabaseModule } from "./database/database.module";
 import { IdentityModule } from "./identity/identity.module";
 import { HealthModule } from "./health/health.module";
 import { SpacesModule } from "./spaces/spaces.module";
+import { LocationTypesModule } from "./location-types/location-types.module";
 
 @Module({
   imports: [
@@ -12,6 +13,7 @@ import { SpacesModule } from "./spaces/spaces.module";
     IdentityModule,
     HealthModule,
     SpacesModule,
+    LocationTypesModule,
   ],
 })
 export class AppModule {}
